@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="nb" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nettatlas: 100 steder på nettet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="#top">Nettatlas</a>
+      <nav class="topbar-nav" aria-label="Hurtignavigasjon">
+        <span class="progress-text" id="progress-summary">0 av 100 besøkt</span>
+        <button id="theme-toggle" class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Bytt til mørkt tema">
+          <span class="theme-label-light">Mørkt tema</span>
+          <span class="theme-label-dark">Lyst tema</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <section class="masthead">
+      <h1>100 steder på nettet du kan forsvinne inn i i timevis</h1>
+      <p class="masthead-copy">
+        Fra direktesendte satellittbilder og flytrafikk i sanntid til historiske kart, åpne kunstsamlinger og interaktive eksperimenter.
+      </p>
+    </section>
+
+    <section class="toolbar" aria-label="Søk og filtrering">
+      <div class="toolbar-row">
+        <label class="search-field" for="search-input">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Søk etter nettside, tema eller domene"
+            autocomplete="off"
+          >
+        </label>
+
+        <button id="random-btn" class="primary-cta" type="button">
+          Overrask meg
+        </button>
+      </div>
+
+      <div class="filter-bar">
+        <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Kategorier">
+          <!-- Populated by app.js -->
+        </div>
+        <div class="results-meta">
+          <span id="results-count" class="results-count">Viser 100 av 100 nettsider</span>
+          <button id="reset-filters" class="inline-action hidden" type="button">Nullstill filter</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="spotlight" class="spotlight hidden" aria-live="polite">
+      <!-- Populated when user clicks Overrask meg -->
+    </section>
+
+    <div id="sites-container" class="sites-container">
+      <!-- Populated by app.js -->
+    </div>
+
+    <section id="empty-state" class="empty-state hidden">
+      <h2>Ingen nettsider matchet søket ditt</h2>
+      <p>Prøv et annet søkeord eller velg en annen kategori.</p>
+      <button id="empty-reset" class="primary-cta" type="button">Vis alle 100 sider</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Organisert etter tema. Klikk på en tittel for å åpne nettsiden i en ny fane.</p>
+      <button id="clear-progress" class="inline-action" type="button">Nullstill besøkte og favoritter</button>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
